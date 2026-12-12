@@ -1,9 +1,10 @@
 import { loadContent } from '@/lib/content'
-import { parsePairs, rupees, waNumber, prettyPhone } from '@/lib/content-types'
-import { HERO_ART, LOGO, WHATSAPP_ICON } from '@/components/site/art'
+import { rupees } from '@/lib/content-types'
+import { HERO_ART } from '@/components/site/art'
 import ServicesGrid from '@/components/site/ServicesGrid'
-import EnquiryForm from '@/components/site/EnquiryForm'
 import QuoteLink from '@/components/site/QuoteLink'
+import SearchWords from '@/components/site/SearchWords'
+import { Notice, Nav, Contact, Footer } from '@/components/site/Chrome'
 import './site.css'
 
 // Rebuilt at most every 5 minutes; the admin panel also refreshes it right after each save.
@@ -39,13 +40,12 @@ function cell(v: Cell) {
 export default async function Home() {
   const c = await loadContent()
   const s = c.settings
-  const wa = waNumber(s.contact_whatsapp) || waNumber(s.contact_phone)
-  const phoneDigits = waNumber(s.contact_phone)
-  const features = parsePairs(s.store_features)
-  const steps = parsePairs(s.store_steps)
-  const ticks = s.hero_ticks.split('\n').map(x => x.trim()).filter(Boolean)
-  const storePrice = Number(s.store_price_from)
-  const demo = /^https:\/\//i.test(s.demo_store_url.trim()) ? s.demo_store_url.trim() : ''
+  const lines = (v: string) => v.split('\n').map(x => x.trim()).filter(Boolean)
+  const ticks = lines(s.hero_ticks)
+  const words = lines(s.hero_search_words)
+  // "… Bazaarly makes sure that is you." — the last "you" in white bold, as on the original page
+  const lead = s.hero_lead.trim()
+  const m = /^(.*\b)(you)([.!]?)$/s.exec(lead)
   const photos = c.photos.filter(p => p.visible)
   // Bazaarly prices in the comparison come from the services list, so they always match it
   const svc = (name: string) => c.services.find(x => x.visible && x.name.toLowerCase() === name.toLowerCase())
@@ -68,41 +68,21 @@ export default async function Home() {
     ['Support after the work is done', 'Extra cost', 'Not always', { mark: Y, text: 'Same contact, regular check-ins' }],
     ['Contract', 'Often 6 to 12 months', 'Varies', { mark: Y, text: 'No lock-in, stop any month' }],
   ]
-  const needs = [
-    'Online store',
-    ...c.packages.filter(p => p.visible).map(p => `${p.name} package`),
-    'Billing software',
-    'Something else / not sure',
-  ]
-
   return (
     <>
-      {s.site_notice.trim() && <div className="draft">{s.site_notice}</div>}
-
-      <nav>
-        <div className="wrap">
-          <a className="brand" href="#top" aria-label="Bazaarly home">
-            <span dangerouslySetInnerHTML={{ __html: LOGO }} style={{ display: 'flex' }} />
-            <span><b>Bazaarly</b><small>Digital Technology</small></span>
-          </a>
-          <div className="links">
-            <a href="#store">Online store</a><a href="#services">Services</a><a href="#packages">Packages</a><a href="#how">How we work</a><a href="#faq">FAQ</a>
-          </div>
-          <a className="btn gold" href="#contact">Free quote</a>
-        </div>
-      </nav>
+      <Notice c={c} />
+      <Nav />
 
       <header className="hero" id="top">
         <div className="wrap">
           <div>
             {s.hero_pill.trim() && <span className="pill">{s.hero_pill}</span>}
             <h1>{s.hero_heading} {s.hero_heading_highlight && <span>{s.hero_heading_highlight}</span>}</h1>
-            <p className="lead">{s.hero_lead}</p>
+            {s.hero_search.trim() && <p className="search">{s.hero_search} <SearchWords words={words} /></p>}
+            {lead && <p className="lead">{m ? <>{m[1]}<b style={{ color: '#fff' }}>{m[2]}</b>{m[3]}</> : lead}</p>}
             <div className="cta">
-              {demo
-                ? <a className="btn gold" href={demo} target="_blank" rel="noopener">See a demo store</a>
-                : <a className="btn gold" href="#store">See what your store gets</a>}
-              <QuoteLink className="btn ghost" need="Online store">Get a free quote</QuoteLink>
+              <QuoteLink className="btn gold" need="">Book a free shop visit</QuoteLink>
+              <a className="btn ghost" href="#services">Explore our services</a>
             </div>
             {ticks.length > 0 && <ul className="ticks">{ticks.map(t => <li key={t}>{t}</li>)}</ul>}
           </div>
@@ -120,37 +100,6 @@ export default async function Home() {
           ))}
         </div>
       </div>
-
-      <section className="band store" id="store">
-        <div className="wrap">
-          <div className="store-top">
-            <div>
-              <h2>{s.store_heading}</h2>
-              <p className="lead">{s.store_lead}</p>
-              <div className="feats">
-                {features.map(f => <div className="feat" key={f.title}><b>{f.title}</b>{f.text && <span>{f.text}</span>}</div>)}
-              </div>
-            </div>
-            <aside className="pricecard" aria-label="Online store price">
-              <p className="small">Online store</p>
-              {storePrice > 0
-                ? <p className="amount"><small>From</small><b>{rupees(storePrice)}</b><small>{s.store_price_note}</small></p>
-                : <p className="amount"><b style={{ fontSize: 34 }}>Price after a free visit</b></p>}
-              <div className="cta">
-                <QuoteLink className="btn gold" need="Online store">Get a free quote</QuoteLink>
-                {demo && <a className="btn ghost" href={demo} target="_blank" rel="noopener">See a demo store</a>}
-              </div>
-              {s.store_price_fine.trim() && <p className="fine">{s.store_price_fine}</p>}
-            </aside>
-          </div>
-          {steps.length > 0 && <>
-            <h3 className="sub">How it works</h3>
-            <div className="steps">
-              {steps.map(st => <div className="step" key={st.title}><h3>{st.title}</h3><p>{st.text}</p></div>)}
-            </div>
-          </>}
-        </div>
-      </section>
 
       {photos.length > 0 && (
         <section className="band work" id="work">
@@ -260,33 +209,8 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="band contact" id="contact">
-        <div className="wrap">
-          <div>
-            <h2>Get a free quote</h2>
-            <p className="lead">Tell us about your shop. We will visit, understand what you need, and suggest only what is worth paying for.</p>
-            <div className="info">
-              {phoneDigits && <div><i>☎</i><span>Phone and WhatsApp: <a href={`tel:+${phoneDigits}`}>{prettyPhone(s.contact_phone)}</a></span></div>}
-              {s.contact_email.trim() && <div><i>@</i><span>Email: <a href={`mailto:${s.contact_email.trim()}`}>{s.contact_email.trim()}</a></span></div>}
-              {s.contact_address.trim() && <div><i>⌂</i><span>{s.contact_address}</span></div>}
-              {s.contact_hours.trim() && <div><i>◷</i><span>{s.contact_hours}</span></div>}
-            </div>
-          </div>
-          <EnquiryForm needs={needs} whatsapp={wa} />
-        </div>
-      </section>
-
-      <footer>
-        <div className="wrap">
-          <a className="brand" href="#top">
-            <span dangerouslySetInnerHTML={{ __html: LOGO }} style={{ display: 'flex' }} />
-            <span><b>Bazaarly</b><small>One-stop solution for all your business needs</small></span>
-          </a>
-          <p>© {new Date().getFullYear()} Bazaarly Digital Technology · {s.contact_address || 'Bengaluru'}</p>
-        </div>
-      </footer>
-
-      {wa && <a className="wa" href={`https://wa.me/${wa}`} target="_blank" rel="noopener" aria-label="Contact us on WhatsApp" dangerouslySetInnerHTML={{ __html: WHATSAPP_ICON }} />}
+      <Contact c={c} />
+      <Footer c={c} />
     </>
   )
 }

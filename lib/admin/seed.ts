@@ -2,7 +2,7 @@
 // Copies the starting content (lib/defaults.ts) into the database the first
 // time a section is edited, so editing starts from what the website shows.
 import { supabaseBrowser } from '@/lib/supabase/browser'
-import { DEFAULT_GROUPS, DEFAULT_SERVICES, DEFAULT_PACKAGES, DEFAULT_FAQS } from '@/lib/defaults'
+import { NO_PAGE, DEFAULT_GROUPS, DEFAULT_SERVICES, DEFAULT_PACKAGES, DEFAULT_FAQS } from '@/lib/defaults'
 
 export type Section = 'web_service_groups' | 'web_packages' | 'web_faqs' | 'web_photos'
 
@@ -22,7 +22,7 @@ export async function copyStartingContent(section: Section): Promise<string | nu
     if (error) return error.message
     const idByKey: Record<string, string> = {}
     DEFAULT_GROUPS.forEach(g => { idByKey[g.key] = (data as { id: string; title: string }[]).find(x => x.title === g.title)!.id })
-    const { error: e2 } = await db.from('web_services').insert(DEFAULT_SERVICES.map(({ group, ...s }) => ({ ...s, group_id: idByKey[group] })))
+    const { error: e2 } = await db.from('web_services').insert(DEFAULT_SERVICES.map(({ group, ...s }) => ({ ...NO_PAGE, ...s, group_id: idByKey[group] })))
     return e2 ? e2.message : null
   }
   if (section === 'web_packages') { const { error } = await db.from('web_packages').insert(DEFAULT_PACKAGES); return error ? error.message : null }

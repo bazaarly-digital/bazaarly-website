@@ -24,6 +24,24 @@ export interface Service {
   coming_soon: boolean
   sort: number
   visible: boolean
+  /** detail page: /services/<slug>, shown when page_on */
+  slug: string | null
+  badge: string
+  page_on: boolean
+  page_heading: string
+  page_intro: string
+  page_features: string
+  page_steps: string
+  page_fine: string
+  demo_url: string
+}
+
+/** true when the service has its own page on the website */
+export const hasPage = (x: Pick<Service, 'page_on' | 'slug'>) => Boolean(x.page_on && x.slug)
+
+/** "Online store" → "online-store" */
+export function slugify(v: string): string {
+  return String(v || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60)
 }
 
 export interface Package {
@@ -69,7 +87,7 @@ export interface SiteContent {
   usedDefaults: boolean
 }
 
-/** "Title | description" lines → pairs (used for the online-store features and steps) */
+/** "Title | description" lines → pairs (used for service page features and steps) */
 export function parsePairs(text: string): { title: string; text: string }[] {
   return String(text || '').split('\n').map(l => l.trim()).filter(Boolean).map(l => {
     const i = l.indexOf('|')

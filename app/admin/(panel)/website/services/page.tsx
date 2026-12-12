@@ -7,6 +7,7 @@ import { PageHead } from '@/components/admin/ui'
 import { GROUP_ICONS } from '@/components/site/art'
 import { rupees } from '@/lib/content-types'
 
+const PAIRS_HINT = 'One per line: title | short description'
 const ICON_LABELS: Record<string, string> = { store: 'Shop / screen', pin: 'Map pin', chat: 'Chat bubble', whatsapp: 'WhatsApp', bill: 'Bill' }
 
 const GROUP_FIELDS: ListField[] = [
@@ -22,6 +23,16 @@ const SERVICE_FIELDS: ListField[] = [
   { key: 'description', label: 'Description', type: 'textarea' },
   { key: 'price_note', label: 'Next to the price', hint: 'e.g. one-time, / month, per shoot' },
   { key: 'coming_soon', label: 'Show as “Coming soon”', type: 'toggle', hint: 'instead of a price' },
+  { key: 'badge', label: 'Small label on the card', hint: 'e.g. New. Leave empty for none.' },
+  { key: 'page_h', label: 'Its own page on the website', type: 'heading', hint: 'When switched on, the service card gets a “See details” button that opens this page.' },
+  { key: 'page_on', label: 'Show a page for this service', type: 'toggle' },
+  { key: 'slug', label: 'Page address', type: 'slug', from: 'name', autoWhen: 'page_on', hint: 'The end of the link, e.g. online-store. Made from the name if left empty.' },
+  { key: 'page_heading', label: 'Page heading', wide: true },
+  { key: 'page_intro', label: 'Line under the heading', type: 'textarea' },
+  { key: 'page_features', label: 'What the shop gets', type: 'textarea', hint: PAIRS_HINT },
+  { key: 'page_steps', label: 'How it works (steps)', type: 'textarea', hint: PAIRS_HINT },
+  { key: 'page_fine', label: 'Small print under the price', type: 'textarea' },
+  { key: 'demo_url', label: 'Demo address', type: 'url', hint: 'When set, the page shows a “See a demo” button. Leave empty until a demo is ready.' },
 ]
 
 interface G { id: string; title: string; visible: boolean }
@@ -46,8 +57,8 @@ function Groups() {
           <h2 style={{ marginBottom: 10 }}>{g.title} {!g.visible && <span className="tag hidden">Group hidden</span>}</h2>
           <ListEditor table="web_services" noun="service" fields={SERVICE_FIELDS} compact where={{ column: 'group_id', value: g.id }}
             titleOf={r => String(r.name)}
-            subtitleOf={r => r.coming_soon ? 'Coming soon' : r.price_from !== null ? `From ${rupees(r.price_from as number)} ${r.price_note || ''}` : 'Price after a free visit'}
-            newRow={{ group_id: g.id, name: '', description: '', price_from: null, price_note: 'one-time', coming_soon: false }} />
+            subtitleOf={r => (r.page_on && r.slug ? `Page: /services/${r.slug} · ` : '') + (r.coming_soon ? 'Coming soon' : r.price_from !== null ? `From ${rupees(r.price_from as number)} ${r.price_note || ''}` : 'Price after a free visit')}
+            newRow={{ group_id: g.id, name: '', description: '', price_from: null, price_note: 'one-time', coming_soon: false, badge: '', page_on: false, slug: null }} />
         </section>
       ))}
     </div>

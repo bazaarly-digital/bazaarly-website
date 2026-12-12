@@ -2,12 +2,12 @@ import 'server-only'
 import { supabasePublic } from './supabase/server'
 import { supabaseConfigured } from './supabase/env'
 import type { SiteContent, ServiceGroup, Service, Package, Faq, Photo, Settings } from './content-types'
-import { DEFAULT_SETTINGS, DEFAULT_GROUPS, DEFAULT_SERVICES, DEFAULT_PACKAGES, DEFAULT_FAQS, DEFAULT_PHOTOS } from './defaults'
+import { NO_PAGE, DEFAULT_SETTINGS, DEFAULT_GROUPS, DEFAULT_SERVICES, DEFAULT_PACKAGES, DEFAULT_FAQS, DEFAULT_PHOTOS } from './defaults'
 
 /** Starting content with made-up ids, in the same shape as the database rows */
 export function defaultContent(): Omit<SiteContent, 'usedDefaults' | 'settings'> {
   const groups: ServiceGroup[] = DEFAULT_GROUPS.map(({ key, ...g }) => ({ ...g, id: `default-${key}` }))
-  const services: Service[] = DEFAULT_SERVICES.map(({ group, ...s }, i) => ({ ...s, id: `default-s${i}`, group_id: `default-${group}` }))
+  const services: Service[] = DEFAULT_SERVICES.map(({ group, ...s }, i) => ({ ...NO_PAGE, ...s, id: `default-s${i}`, group_id: `default-${group}` }))
   const packages: Package[] = DEFAULT_PACKAGES.map((p, i) => ({ ...p, id: `default-p${i}` }))
   const faqs: Faq[] = DEFAULT_FAQS.map((f, i) => ({ ...f, id: `default-f${i}` }))
   const photos: Photo[] = DEFAULT_PHOTOS.map((p, i) => ({ ...p, id: `default-ph${i}` }))

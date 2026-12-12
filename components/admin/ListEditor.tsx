@@ -2,8 +2,9 @@
 import { useCallback, useEffect, useState } from 'react'
 import { supabaseBrowser } from '@/lib/supabase/browser'
 import { Field, refreshWebsite, useToast } from './ui'
+import { slugify } from '@/lib/content-types'
 
-export type ListFieldType = 'text' | 'textarea' | 'rupees' | 'lines' | 'select' | 'toggle' | 'colour' | 'url' | 'image'
+export type ListFieldType = 'text' | 'textarea' | 'rupees' | 'lines' | 'select' | 'toggle' | 'colour' | 'url' | 'image' | 'slug' | 'heading'
 export interface ListField {
   key: string
   label: string
@@ -12,6 +13,10 @@ export interface ListField {
   required?: boolean
   options?: { value: string; label: string }[]
   wide?: boolean
+  /** 'slug': made from this field when left empty … */
+  from?: string
+  /** … but only while this toggle is on */
+  autoWhen?: string
 }
 
 type Row = Record<string, unknown> & { id: string; sort: number; visible: boolean }
@@ -37,6 +42,7 @@ interface Props {
 function toForm(fields: ListField[], r: Record<string, unknown>): Record<string, string | boolean> {
   const f: Record<string, string | boolean> = {}
   for (const x of fields) {
+    if (x.type === 'heading') continue
     const v = r[x.key]
     if (x.type === 'toggle') f[x.key] = Boolean(v)
     else if (x.type === 'lines') f[x.key] = Array.isArray(v) ? (v as string[]).join('\n') : ''
@@ -49,8 +55,16 @@ function toForm(fields: ListField[], r: Record<string, unknown>): Record<string,
 function fromForm(fields: ListField[], f: Record<string, string | boolean>): { values: Record<string, unknown>; errors: Record<string, string> } {
   const values: Record<string, unknown> = {}, errors: Record<string, string> = {}
   for (const x of fields) {
+    if (x.type === 'heading') continue
     const raw = f[x.key]
     if (x.type === 'toggle') { values[x.key] = Boolean(raw); continue }
+    if (x.type === 'slug') {
+      let v = String(raw ?? '').trim().toLowerCase()
+      if (!v && x.from && (!x.autoWhen || f[x.autoWhen])) v = slugify(String(f[x.from] ?? ''))
+      if (v && !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(v)) errors[x.key] = 'Small letters, numbers and dashes only, e.g. online-store'
+      values[x.key] = v || null
+      continue
+    }
     const s = String(raw ?? '').trim()
     if (x.required && !s) { errors[x.key] = 'Required'; continue }
     if (x.type === 'rupees') {
@@ -67,6 +81,14 @@ function fromForm(fields: ListField[], f: Record<string, string | boolean>): { v
     } else values[x.key] = s
   }
   return { values, errors }
+}
+
+/** database rule names → words a person understands */
+function friendly(msg: string): string {
+  if (msg.includes('web_services_slug_key')) return 'another service already uses this page address'
+  if (msg.includes('web_services_page_needs_slug')) return 'a page needs a page address'
+  if (msg.includes('web_services_demo_https')) return 'the demo address must start with https://'
+  return msg
 }
 
 export default function ListEditor(p: Props) {
@@ -107,7 +129,7 @@ export default function ListEditor(p: Props) {
       ? await db.from(p.table).insert({ ...p.newRow, ...values, sort: (rows?.reduce((m, r) => Math.max(m, r.sort), 0) || 0) + 1 })
       : await db.from(p.table).update(values).eq('id', editing!)
     setBusy(false)
-    if (res.error) { toast('Could not save: ' + res.error.message, 'err'); return }
+    if (res.error) { toast('Could not save: ' + friendly(res.error.message), 'err'); return }
     setEditing(null)
     await changed('Saved. The website shows it now.')
   }
@@ -151,6 +173,7 @@ export default function ListEditor(p: Props) {
         {p.fields.map(x => {
           const val = form[x.key]
           const set = (v: string | boolean) => { setForm(f => ({ ...f, [x.key]: v })); setErrors(e => { const n = { ...e }; delete n[x.key]; return n }) }
+          if (x.type === 'heading') return <h3 key={x.key} style={{ gridColumn: '1 / -1', marginTop: 8 }}>{x.label}{x.hint && <small className="muted" style={{ display: 'block', fontWeight: 400, fontSize: 13 }}>{x.hint}</small>}</h3>
           const style = x.wide || x.type === 'textarea' || x.type === 'lines' || x.type === 'image' ? { gridColumn: '1 / -1' } : undefined
           if (x.type === 'toggle') return (
             <label key={x.key} className="toggle" style={style}><input type="checkbox" name={x.key} checked={Boolean(val)} onChange={e => set(e.target.checked)} />{x.label}{x.hint && <small className="muted"> · {x.hint}</small>}</label>

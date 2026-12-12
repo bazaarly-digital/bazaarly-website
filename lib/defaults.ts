@@ -14,32 +14,12 @@ export const DEFAULT_SETTINGS: Settings = {
   website_domain: 'bazaarlydigital.in',
   // Top of the page
   hero_pill: 'Launch offer · 20% off for our first 10 shops',
-  hero_heading: 'Your shop, open online',
-  hero_heading_highlight: '24 hours a day.',
-  hero_lead: 'Customers browse, order and pay online, even when your shutter is down. Payments go straight to your bank. We set everything up and stay with you after.',
-  hero_ticks: 'Ready in about a week\nPayments straight to your bank\nWe stay with you after setup',
-  // Online store section
-  store_heading: 'Your own online store, ready to sell',
-  store_lead: 'Built for Indian shops like jewellers and textile stores. You manage everything from your phone; we look after the technology.',
-  store_price_from: '8000',
-  store_price_note: 'one-time setup',
-  store_price_fine: 'Exact price confirmed after a free visit, before any work starts. Excludes GST. Your website address (domain) is bought in your name, about ₹600–900 a year.',
-  store_features:
-    'Your own website address | shopname.in, registered in your name. We connect it for you.\n' +
-    'Online payments to your bank | UPI, cards and net banking through your own Razorpay account.\n' +
-    'Cash on delivery | Offer it on every order if you want.\n' +
-    'Orders on your phone | Your admin panel works like an app on your phone.\n' +
-    '“Coming soon” until you are ready | Set up quietly. Open your store when you choose.\n' +
-    'GST invoices | Customers download them from their order page.\n' +
-    'Returns made simple | Approve or reject in one tap. Stock updates by itself.\n' +
-    'Staff logins | Give staff their own login, with only the access they need.\n' +
-    'Made for your trade | Jewellery and textile versions: sizes, purity, HUID, fabric details and more.',
-  store_steps:
-    'We collect your details | Shop name, logo, photos, prices and policies, in one short visit.\n' +
-    'We set up your store | Website, admin panel, payments and emails, all ready for you.\n' +
-    'Handover meeting | We show you everything. You choose your own password.\n' +
-    'You go live | Add your products and start taking orders.',
-  demo_store_url: '',
+  hero_heading: 'Don’t let your next customer walk into',
+  hero_heading_highlight: 'the shop next door.',
+  hero_search: 'Right now, someone near you is searching on',
+  hero_search_words: 'Google\nGoogle Maps\nInstagram\nWhatsApp\nthe web',
+  hero_lead: 'for exactly what you sell. If they can’t find you, they buy from whoever they find first. Bazaarly makes sure that is you.',
+  hero_ticks: 'Free visit to your shop\nOne team for everything\nWe stay with you after setup',
   // Launch offer (packages section)
   offer_text: 'Our first 10 shops get 20% off any package. In return we ask for an honest Google review and permission to show your shop as our work.',
   // Banner at the very top of every page (empty = none)
@@ -53,7 +33,11 @@ export const DEFAULT_SETTINGS: Settings = {
 export const SETTING_KEYS = Object.keys(DEFAULT_SETTINGS)
 
 type G = Omit<ServiceGroup, 'id'> & { key: string }
-type S = Omit<Service, 'id' | 'group_id'> & { group: string }
+type PageFields = 'slug' | 'badge' | 'page_on' | 'page_heading' | 'page_intro' | 'page_features' | 'page_steps' | 'page_fine' | 'demo_url'
+type S = Omit<Service, 'id' | 'group_id' | PageFields> & Partial<Pick<Service, PageFields>> & { group: string }
+
+/** A service without its own page */
+export const NO_PAGE: Pick<Service, PageFields> = { slug: null, badge: '', page_on: false, page_heading: '', page_intro: '', page_features: '', page_steps: '', page_fine: '', demo_url: '' }
 
 export const DEFAULT_GROUPS: G[] = [
   { key: 'sell', title: 'Sell online', tagline: 'Take orders even when your shutter is down.', team: 'technology', colour: '#0e5e63', icon: 'store', sort: 1, visible: true },
@@ -64,7 +48,26 @@ export const DEFAULT_GROUPS: G[] = [
 ]
 
 export const DEFAULT_SERVICES: S[] = [
-  { group: 'sell', name: 'Online store', description: 'Your own online shop: customers browse, order and pay online. Payments, delivery charges, GST invoices and an admin panel on your phone.', price_from: 8000, price_note: 'one-time', coming_soon: false, sort: 1, visible: true },
+  { group: 'sell', name: 'Online store', description: 'Your own online shop: customers browse, order and pay online. Payments, delivery charges, GST invoices and an admin panel on your phone.', price_from: 8000, price_note: 'one-time', coming_soon: false, sort: 1, visible: true, slug: 'online-store', badge: 'New', page_on: true,
+    page_heading: 'Your own online store, ready to sell',
+    page_intro: 'Customers browse, order and pay online, even when your shutter is down. Payments go straight to your bank. Built for Indian shops like jewellers and textile stores: you manage everything from your phone, we look after the technology.',
+    page_features:
+      'Your own website address | shopname.in, registered in your name. We connect it for you.\n' +
+      'Online payments to your bank | UPI, cards and net banking through your own Razorpay account.\n' +
+      'Cash on delivery | Offer it on every order if you want.\n' +
+      'Orders on your phone | Your admin panel works like an app on your phone.\n' +
+      '“Coming soon” until you are ready | Set up quietly. Open your store when you choose.\n' +
+      'GST invoices | Customers download them from their order page.\n' +
+      'Returns made simple | Approve or reject in one tap. Stock updates by itself.\n' +
+      'Staff logins | Give staff their own login, with only the access they need.\n' +
+      'Made for your trade | Jewellery and textile versions: sizes, purity, HUID, fabric details and more.',
+    page_steps:
+      'We collect your details | Shop name, logo, photos, prices and policies, in one short visit.\n' +
+      'We set up your store | Website, admin panel, payments and emails, all ready for you.\n' +
+      'Handover meeting | We show you everything. You choose your own password.\n' +
+      'You go live | Add your products and start taking orders.',
+    page_fine: 'Exact price confirmed after a free visit, before any work starts. Excludes GST. Your website address (domain) is bought in your name, about ₹600–900 a year.',
+    demo_url: '' },
   { group: 'sell', name: 'Business website', description: 'A fast 5-page website that works on every phone, with your products, location, and Call and WhatsApp buttons. Domain and hosting free for the first year.', price_from: 5999, price_note: 'one-time', coming_soon: false, sort: 2, visible: true },
   { group: 'sell', name: 'Mobile apps', description: 'An app for your customers to order, or for your staff to manage work.', price_from: 49999, price_note: 'one-time', coming_soon: false, sort: 3, visible: true },
   { group: 'found', name: 'Google Maps listing', description: 'Your shop on Google Maps and Search with photos, timings, offers and reviews. Plus listings on Justdial and other directories.', price_from: 1499, price_note: 'one-time', coming_soon: false, sort: 1, visible: true },

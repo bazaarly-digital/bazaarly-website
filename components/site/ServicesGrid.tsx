@@ -1,7 +1,7 @@
 'use client'
 import { useState } from 'react'
 import type { ServiceGroup, Service } from '@/lib/content-types'
-import { rupees } from '@/lib/content-types'
+import { rupees, hasPage } from '@/lib/content-types'
 import { GROUP_ICONS } from './art'
 
 type Filter = 'all' | 'marketing' | 'technology'
@@ -30,13 +30,14 @@ export default function ServicesGrid({ groups, services }: { groups: ServiceGrou
             </header>
             <ul>
               {services.filter(x => x.group_id === g.id).map(x => (
-                <li key={x.id}>
-                  <b>{x.name}</b><span>{x.description}</span>
+                <li key={x.id} className={hasPage(x) ? 'has-page' : undefined}>
+                  <b>{x.name}{x.badge.trim() && <span className="badge">{x.badge}</span>}</b><span>{x.description}</span>
                   <em className="from">
                     {x.coming_soon
                       ? <><span className="soon" style={{ background: 'var(--g)', borderRadius: 6, padding: '0 7px', fontWeight: 700, fontSize: 13 }}>Coming soon</span> {x.price_note}</>
                       : x.price_from !== null ? <>From <strong>{rupees(x.price_from)}</strong> {x.price_note}</> : 'Price after a free visit'}
                   </em>
+                  {hasPage(x) && <a className="more" href={`/services/${x.slug}`}>See details →</a>}
                 </li>
               ))}
             </ul>

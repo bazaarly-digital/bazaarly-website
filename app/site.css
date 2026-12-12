@@ -247,3 +247,19 @@ footer p{font-size:15px}
 .formmsg{font-size:15px;border-radius:10px;padding:8px 12px}
 .formmsg.err{background:#fde8e8;color:#8a1c1c}
 .formmsg.ok{background:#e7f6ec;color:#155c2f}
+
+/* ── service cards with their own page ── */
+.grp li .badge{display:inline-block;margin-left:8px;vertical-align:2px;background:var(--g);color:#2a1608;font-size:12px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;border-radius:999px;padding:1px 9px}
+.grp li.has-page{background:light-dark(#fff8e6,#2e1c14);border-radius:12px;padding:12px 12px 14px;margin-inline:-12px;outline:1px solid light-dark(#f0dca6,#5a4220)}
+.grp li .more{display:inline-block;margin-top:8px;font-weight:800;color:light-dark(var(--m),var(--g));text-decoration:none;border-bottom:2px solid var(--g)}
+.grp li .more:hover,.grp li .more:focus-visible{text-decoration:underline}
+
+/* ── service page ── */
+.svc-hero{padding:46px 0 10px}
+.crumbs{font-size:15px;color:var(--mute);margin-bottom:10px}
+.crumbs a{color:light-dark(var(--m),var(--g))}
+.svc-hero h1{font-size:clamp(34px,4.6vw,54px);line-height:1.08;margin:6px 0 12px}
+.svc-hero .lead{max-width:62ch}
+.svc-grid{grid-template-areas:"head price" "feats price";row-gap:0}
+.svc-head{grid-area:head}.svc-feats{grid-area:feats}.svc-price{grid-area:price}
+@media(max-width:900px){.svc-grid{grid-template-areas:"head" "price" "feats";row-gap:24px}.svc-price{position:static}.svc-feats{margin-top:0}}

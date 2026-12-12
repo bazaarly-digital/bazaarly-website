@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from 'next'
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL || 'https://bazaarlydigital.in'
+import { SITE_URL as SITE } from '@/lib/site-url'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
-  title: 'Bazaarly Digital Technology · Online stores and digital services for shops in Bengaluru',
-  description: 'Your own online store from ₹8,000, plus Google listing, WhatsApp, websites, social media and business software for local shops. One team, free shop visit, we stay with you after setup.',
-  openGraph: { title: 'Bazaarly Digital Technology', description: 'Your shop, open online 24 hours a day. Online stores and digital services for local shops.', type: 'website' },
+  title: 'Bazaarly Digital Technology · Digital services for shops in Bengaluru',
+  description: 'Google listing, WhatsApp, websites, online stores, social media and business software for local shops in Bengaluru. One team, free shop visit, we stay with you after setup.',
+  openGraph: { title: 'Bazaarly Digital Technology', description: 'Don’t let your next customer walk into the shop next door. Digital services for local shops in Bengaluru.', type: 'website' },
 }
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#6b1230' }
 

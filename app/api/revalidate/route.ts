@@ -10,6 +10,6 @@ export async function POST() {
   const { data: isTeam } = await db.rpc('is_team_member')
   if (!isTeam) return NextResponse.json({ ok: false }, { status: 403 })
   revalidateTag(CONTENT_TAG)
-  revalidatePath('/')
+  revalidatePath('/', 'layout')   // the home page and every service page
   return NextResponse.json({ ok: true })
 }

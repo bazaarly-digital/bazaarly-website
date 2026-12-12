@@ -9,8 +9,8 @@ Built with Next.js 14, Supabase and Vercel — the same tools as the shop stores
 |---|---|
 | Enquiries | Every “Get a free quote” form. Call / WhatsApp buttons, status (New → Called → Won / Lost), private notes, spreadsheet download. Only the owner can delete. |
 | Contact details | Phone, WhatsApp, email, address, offer line, notice bar. |
-| Website text | Hero heading, online-store section text and “From” price, demo store link. |
-| Services & prices | Groups and services: add, edit, reorder, hide, delete. |
+| Website text | The top of the home page: offer label, heading, search line with its changing words, ticks. |
+| Services & prices | Groups and services: add, edit, reorder, hide, delete. Any service can have its own page (`/services/<address>`) with heading, features, steps, price card and demo link; its card then shows “See details”. The online store is the first one. |
 | Packages | Package cards. |
 | Questions (FAQ) | Questions and answers. |
 | Photos of our work | The “Our work” gallery (hidden on the website until there is at least one photo). |
