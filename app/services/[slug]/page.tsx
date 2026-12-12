@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { loadContent } from '@/lib/content'
 import { hasPage, parsePairs, rupees } from '@/lib/content-types'
 import QuoteLink from '@/components/site/QuoteLink'
+import Motion from '@/components/site/Motion'
 import { Notice, Nav, Contact, Footer } from '@/components/site/Chrome'
 import '../../site.css'
 
@@ -41,6 +42,7 @@ export default async function ServicePage({ params }: { params: { slug: string }
 
   return (
     <>
+      <Motion />
       <Notice c={c} />
       <Nav />
 
@@ -55,7 +57,7 @@ export default async function ServicePage({ params }: { params: { slug: string }
             </div>
             {features.length > 0 && (
               <div className="feats svc-feats">
-                {features.map(f => <div className="feat" key={f.title}><b>{f.title}</b>{f.text && <span>{f.text}</span>}</div>)}
+                {features.map((f, i) => <div className="feat" key={f.title} data-reveal style={{ ['--i' as string]: i % 2 }}><b>{f.title}</b>{f.text && <span>{f.text}</span>}</div>)}
               </div>
             )}
             <aside className="pricecard svc-price" aria-label={`${x.name} price`}>
@@ -75,7 +77,7 @@ export default async function ServicePage({ params }: { params: { slug: string }
           {steps.length > 0 && <>
             <h2 className="sub" style={{ fontSize: 28, marginTop: 46 }}>How it works</h2>
             <div className="steps">
-              {steps.map(st => <div className="step" key={st.title}><h3>{st.title}</h3><p>{st.text}</p></div>)}
+              {steps.map((st, i) => <div className="step" key={st.title} data-reveal style={{ ['--i' as string]: i }}><h3>{st.title}</h3><p>{st.text}</p></div>)}
             </div>
           </>}
           <p style={{ marginTop: 30 }}><a className="btn" href="/#services">← See all our services</a></p>

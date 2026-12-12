@@ -7,7 +7,6 @@ import SearchWords from '@/components/site/SearchWords'
 import Motion from '@/components/site/Motion'
 import ScrollFill from '@/components/site/ScrollFill'
 import Ticker from '@/components/site/Ticker'
-import ScrollBadge from '@/components/site/ScrollBadge'
 import { Notice, Nav, Contact, Footer } from '@/components/site/Chrome'
 import './site.css'
 
@@ -96,7 +95,6 @@ export default async function Home() {
               <a className="btn ghost" href="#services">Explore our services</a>
             </div>
             {ticks.length > 0 && <ul className="ticks">{ticks.map(t => <li key={t}>{t}</li>)}</ul>}
-            <ScrollBadge />
           </div>
           <div className="art" aria-hidden="true" dangerouslySetInnerHTML={{ __html: HERO_ART_POP }} />
         </div>
@@ -104,8 +102,8 @@ export default async function Home() {
 
       <div className="strip">
         <div className="wrap">
-          {STRIP.map(([a, b]) => (
-            <div key={a}>
+          {STRIP.map(([a, b], i) => (
+            <div key={a} style={{ ['--i' as string]: i }}>
               <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="#6b1230" /><path d="M9 15.5l4 4 8-8" fill="none" stroke="#d4a017" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg>
               <span>{a}<br /><small style={{ fontWeight: 500 }}>{b}</small></span>
             </div>
@@ -218,7 +216,7 @@ export default async function Home() {
         <div className="wrap">
           <h2>Questions shop owners ask</h2>
           <div className="faq">
-            {c.faqs.filter(f => f.visible).map(f => <details key={f.id}><summary>{f.question}</summary><p>{f.answer}</p></details>)}
+            {c.faqs.filter(f => f.visible).map((f, i) => <details key={f.id} data-reveal style={{ ['--i' as string]: i % 4 }}><summary>{f.question}</summary><p>{f.answer}</p></details>)}
           </div>
         </div>
       </section>
