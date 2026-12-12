@@ -19,12 +19,12 @@ export default function ServicesGrid({ groups, services }: { groups: ServiceGrou
         ))}
       </div>
       <div className="groups">
-        {shown.map(g => (
-          <article className="grp" key={g.id} style={{ ['--c' as string]: g.colour }}>
+        {shown.map((g, i) => (
+          <article className="grp" key={g.id} data-reveal style={{ ['--c' as string]: g.colour, ['--i' as string]: i % 3 }}>
             <header>
               <svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true">
                 <rect width="24" height="24" rx="7" fill={g.colour} />
-                <path d={GROUP_ICONS[g.icon] || GROUP_ICONS.store} fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" transform="translate(3 3) scale(.75)" />
+                <path className="draw" pathLength={1} d={GROUP_ICONS[g.icon] || GROUP_ICONS.store} fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" transform="translate(3 3) scale(.75)" />
               </svg>
               <div><span className="team-tag">{g.team === 'marketing' ? 'Marketing team' : 'Technology team'}</span><h3>{g.title}</h3><p>{g.tagline}</p></div>
             </header>

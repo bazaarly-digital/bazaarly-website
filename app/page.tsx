@@ -4,6 +4,10 @@ import { HERO_ART } from '@/components/site/art'
 import ServicesGrid from '@/components/site/ServicesGrid'
 import QuoteLink from '@/components/site/QuoteLink'
 import SearchWords from '@/components/site/SearchWords'
+import Motion from '@/components/site/Motion'
+import ScrollFill from '@/components/site/ScrollFill'
+import Ticker from '@/components/site/Ticker'
+import ScrollBadge from '@/components/site/ScrollBadge'
 import { Notice, Nav, Contact, Footer } from '@/components/site/Chrome'
 import './site.css'
 
@@ -37,6 +41,10 @@ function cell(v: Cell) {
   return <><span className={v.mark === Y ? 'y' : 'n'}>{v.mark}</span>{v.text ? ' ' + v.text : ''}</>
 }
 
+// The floating cards in the hero picture pop in one after another
+let k = 0
+const HERO_ART_POP = HERO_ART.replace(/<g class="(float\d?)">/g, (_m, c: string) => `<g class="${c} pop" style="--d:${(0.5 + 0.35 * k++).toFixed(2)}s">`)
+
 export default async function Home() {
   const c = await loadContent()
   const s = c.settings
@@ -47,6 +55,8 @@ export default async function Home() {
   const lead = s.hero_lead.trim()
   const m = /^(.*\b)(you)([.!]?)$/s.exec(lead)
   const photos = c.photos.filter(p => p.visible)
+  const groupOn = new Set(c.groups.filter(g => g.visible).map(g => g.id))
+  const tickerItems = c.services.filter(x => x.visible && groupOn.has(x.group_id)).map(x => x.name)
   // Bazaarly prices in the comparison come from the services list, so they always match it
   const svc = (name: string) => c.services.find(x => x.visible && x.name.toLowerCase() === name.toLowerCase())
   const fromText = (name: string, suffix: string, fallback: string) => {
@@ -70,6 +80,7 @@ export default async function Home() {
   ]
   return (
     <>
+      <Motion />
       <Notice c={c} />
       <Nav />
 
@@ -85,8 +96,9 @@ export default async function Home() {
               <a className="btn ghost" href="#services">Explore our services</a>
             </div>
             {ticks.length > 0 && <ul className="ticks">{ticks.map(t => <li key={t}>{t}</li>)}</ul>}
+            <ScrollBadge />
           </div>
-          <div className="art" aria-hidden="true" dangerouslySetInnerHTML={{ __html: HERO_ART }} />
+          <div className="art" aria-hidden="true" dangerouslySetInnerHTML={{ __html: HERO_ART_POP }} />
         </div>
       </header>
 
@@ -100,6 +112,8 @@ export default async function Home() {
           ))}
         </div>
       </div>
+
+      <Ticker items={tickerItems} />
 
       {photos.length > 0 && (
         <section className="band work" id="work">
@@ -142,7 +156,7 @@ export default async function Home() {
             <svg width="46" height="46" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z" fill="#d4a017" /><path d="M8 12l3 3 5-6" fill="none" stroke="#6b1230" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
             <div><b>Our after-service promise</b><span>Once your work is live, you keep the same Bazaarly contact. We check in regularly, make small changes when you need them and answer your calls and WhatsApp messages. You are our client for the long run, not for one bill.</span></div>
           </div>
-          <div className="steps">{HOW.map(([h, p]) => <div className="step" key={h}><h3>{h}</h3><p>{p}</p></div>)}</div>
+          <div className="steps">{HOW.map(([h, p], i) => <div className="step" key={h} data-reveal style={{ ['--i' as string]: i }}><h3>{h}</h3><p>{p}</p></div>)}</div>
         </div>
       </section>
 
@@ -153,8 +167,8 @@ export default async function Home() {
             {s.offer_text.trim() && <div className="offer"><b>Launch offer:</b> {s.offer_text}</div>}
           </div>
           <div className="plans">
-            {c.packages.filter(p => p.visible).map(p => (
-              <div className={`plan${p.highlight ? ' best' : ''}`} key={p.id}>
+            {c.packages.filter(p => p.visible).map((p, i) => (
+              <div className={`plan${p.highlight ? ' best' : ''}`} key={p.id} data-reveal style={{ ['--i' as string]: i }}>
                 {p.highlight && <span className="tagb">Best value</span>}
                 <h3>{p.name}</h3><p className="for">{p.subtitle}</p>
                 <p className="kind">{p.kind === 'monthly' ? 'Monthly plan' : 'One-time setup'}</p>
@@ -177,8 +191,8 @@ export default async function Home() {
       <section className="band">
         <div className="wrap">
           <h2>Why shops choose Bazaarly</h2>
-          <p className="lead">Most small shops have been let down before: a website nobody updates, a page set up and forgotten, a vendor who stops picking up the phone. We built Bazaarly to fix exactly that.</p>
-          <div className="reasons">{REASONS.map(([h, p], k) => <div className="rs" key={h}><span>{k + 1}</span><h3>{h}</h3><p>{p}</p></div>)}</div>
+          <ScrollFill className="lead" text="Most small shops have been let down before: a website nobody updates, a page set up and forgotten, a vendor who stops picking up the phone. We built Bazaarly to fix exactly that." />
+          <div className="reasons">{REASONS.map(([h, p], k) => <div className="rs" key={h} data-reveal style={{ ['--i' as string]: k }}><span>{k + 1}</span><h3>{h}</h3><p>{p}</p></div>)}</div>
           <div className="why">
             <div>
               <h3 style={{ fontSize: 28 }}>How we compare</h3>
