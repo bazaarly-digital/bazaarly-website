@@ -1,0 +1,92 @@
+/* Bazaarly admin panel */
+.adm{--m:#6b1230;--md:#4a0b20;--g:#d4a017;--ink:#1f2328;--mute:#5b6168;--line:#e6e1dc;--bg:#f7f4f1;--card:#fff;--ok:#157a3c;--err:#b42318;
+  color-scheme:light;font:15px/1.5 "Baloo Tamma 2",system-ui,sans-serif;color:var(--ink);background:var(--bg);min-height:100vh}
+.adm *{box-sizing:border-box}
+.adm h1,.adm h2,.adm h3{margin:0;line-height:1.2}
+.adm h1{font-size:26px}.adm h2{font-size:19px}.adm h3{font-size:16px}
+.adm p{margin:0}
+.adm a{color:inherit}
+.adm-shell{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+@media(max-width:900px){.adm-shell{grid-template-columns:minmax(0,1fr)}}
+.adm-side{background:#2a0712;color:#f1dfd7;padding:16px 12px;position:sticky;top:0;height:100vh;overflow-y:auto}
+@media(max-width:900px){.adm-side{position:fixed;inset:0 auto 0 0;width:270px;z-index:50;transform:translateX(-100%);transition:transform .2s}.adm-side.open{transform:none}}
+.adm-brand{display:flex;gap:10px;align-items:center;padding:4px 8px 16px;text-decoration:none;color:#fff}
+.adm-brand b{display:block;font-size:20px;line-height:1}.adm-brand small{display:block;font-size:12px;color:#d9b9ad}
+.adm-sec{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#b99a8f;margin:16px 10px 6px}
+.adm-link{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;text-decoration:none;color:#f1dfd7;font-weight:600}
+.adm-link:hover{background:rgba(255,255,255,.07)}
+.adm-link.on{background:var(--m);color:#fff}
+.adm-link.soon{opacity:.5;cursor:default}
+.adm-link.soon:hover{background:none}
+.adm-link em{margin-left:auto;font-style:normal;font-size:11px;background:rgba(212,160,23,.25);color:#f6e3b0;border-radius:6px;padding:0 6px}
+.adm-link .count{margin-left:auto;background:var(--g);color:#2a1608;border-radius:99px;font-size:12px;padding:0 7px;font-weight:700}
+.adm-main{min-width:0}
+.adm-top{display:flex;align-items:center;gap:12px;padding:10px 24px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.adm-top .who{margin-left:auto;font-size:13px;color:var(--mute);text-align:right;line-height:1.2}
+.adm-menu{display:none;border:1px solid var(--line);background:#fff;border-radius:9px;padding:6px 10px;font:inherit;cursor:pointer}
+@media(max-width:900px){.adm-menu{display:inline-flex}}
+.adm-shade{display:none}
+@media(max-width:900px){.adm-shade.open{display:block;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:40}}
+.adm-page{padding:24px;max-width:1100px}
+@media(max-width:600px){.adm-page{padding:16px}}
+.adm-head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;margin-bottom:18px}
+.adm-head p{color:var(--mute);margin-top:2px}
+.adm-head .actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card+.card{margin-top:14px}
+.stack{display:grid;gap:14px}
+.grid2{display:grid;align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px}
+.fld{display:grid;gap:4px}
+.fld>span{font-weight:700;font-size:14px}
+.fld>span i{color:var(--err);font-style:normal}
+.fld small{color:var(--mute);font-size:13px;line-height:1.35}
+.fld small.err{color:var(--err)}
+.in{font:15px "Baloo Tamma 2",system-ui,sans-serif;width:100%;min-height:42px;padding:8px 11px;border:1px solid #d6cfc8;border-radius:9px;background:#fff;color:var(--ink)}
+.in:focus{outline:2px solid var(--g);outline-offset:1px;border-color:var(--g)}
+.in[aria-invalid=true]{border-color:var(--err)}
+textarea.in{min-height:90px;resize:vertical}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:6px 16px;border-radius:9px;border:1px solid transparent;font:700 15px "Baloo Tamma 2",system-ui,sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:disabled{opacity:.55;cursor:default}
+.btn.pri{background:var(--m);color:#fff}
+.btn.sec{background:#fff;border-color:#d6cfc8;color:var(--ink)}
+.btn.gold{background:var(--g);color:#2a1608}
+.btn.dang{background:#fff;border-color:#f1b5ae;color:var(--err)}
+.btn.sm{min-height:32px;padding:3px 10px;font-size:13px}
+.btn.link{background:none;border:0;padding:0;min-height:0;color:var(--m);text-decoration:underline;font-weight:600}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.muted{color:var(--mute)}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:1px 9px;background:#f1ebe6;color:var(--mute)}
+.tag.new{background:#fff3c4;color:#6b4e00}.tag.called{background:#e3effd;color:#1b4f8a}.tag.won{background:#e3f5e9;color:#155c2f}.tag.lost{background:#f6e3e3;color:#8a1c1c}
+.tag.hidden{background:#eee;color:#666}
+.note{border-radius:10px;padding:10px 12px;font-size:14px;border:1px solid}
+.note.info{background:#f4f8fd;border-color:#cfe0f5;color:#1e3a5f}
+.note.warn{background:#fffaf0;border-color:#f1d9a0;color:#5a4200}
+.note.ok{background:#f0faf3;border-color:#bfe5cc;color:#155c2f}
+.note.err{background:#fff4f3;border-color:#f6c7c1;color:#8a1c1c}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.stat b{display:block;font-size:30px;line-height:1.1;color:var(--m)}
+.stat span{color:var(--mute);font-size:14px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{font:700 14px "Baloo Tamma 2",system-ui,sans-serif;border:1px solid #d6cfc8;background:#fff;border-radius:99px;padding:4px 14px;cursor:pointer}
+.tabs button.on{background:var(--m);border-color:var(--m);color:#fff}
+.item{border:1px solid var(--line);border-radius:12px;background:#fff}
+.item+.item{margin-top:10px}
+.item-head{display:flex;align-items:center;gap:10px;padding:10px 12px;flex-wrap:wrap}
+.item-head .t{font-weight:700;flex:1;min-width:160px}
+.item-body{border-top:1px solid var(--line);padding:14px}
+.toggle{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-weight:600}
+.toggle input{width:18px;height:18px;accent-color:var(--m)}
+.toasts{position:fixed;right:16px;bottom:16px;display:grid;gap:8px;z-index:100}
+.toast{font:15px/1.4 "Baloo Tamma 2",system-ui,sans-serif;background:#1f2328;color:#fff;border-radius:10px;padding:10px 14px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.2);max-width:360px}
+.toast.err{background:#b42318}
+.toast.ok{background:#157a3c}
+.savebar{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 30%);padding:16px 0 6px;display:flex;gap:10px;align-items:center}
+.enq{display:grid;gap:6px}
+.enq .meta{font-size:13px;color:var(--mute)}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 20% 10%,#8a1c40,#4a0b20 60%)}
+.login{width:100%;max-width:400px;background:#fff;border-radius:18px;padding:28px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.thumb{width:110px;height:80px;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:#f4f1ee}
+table.list{width:100%;border-collapse:collapse;font-size:14px}
+table.list th,table.list td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+table.list th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
