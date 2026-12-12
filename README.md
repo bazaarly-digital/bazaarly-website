@@ -37,8 +37,8 @@ The comparison table, the “how it works” steps and the reasons section are f
 6. Make that user the owner — SQL Editor:
 
    ```sql
-   insert into public.team_members (user_id, name, role)
-   select id, 'Sujay Kumar', 'owner' from auth.users where email = 'OWNER EMAIL HERE';
+   insert into public.team_members (user_id, email, full_name, role)
+   select id, email, 'Sujay Kumar', 'owner' from auth.users where email = 'OWNER EMAIL HERE';
    ```
 
    Staff later: same, with `'staff'`. Staff can do everything except delete enquiries and change photo settings.
